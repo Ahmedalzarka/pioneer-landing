@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pioneerpaper.org/sitemap.xml
+Sitemap: https://ppi-egypt.com/sitemap.xml

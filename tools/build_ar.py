@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://pioneerpaper.org"  # change here (and in index.html) if the domain differs
+SITE = "https://ppi-egypt.com"  # change here (and in index.html) if the domain differs
 
 src = (ROOT / "index.html").read_text(encoding="utf-8")
 
