@@ -43,6 +43,8 @@ html{scroll-behavior:smooth}
 a{color:#E2C7A2}a:hover{color:#C49A6C}
 .pp{--bg:#0A1326;--bg2:#0C172E;--panel:#0F1C37;--fg:#E8EBEF;--mut:#A7ADB5;--sil:#C9CED6;--line:rgba(167,173,181,.2);--grid:rgba(167,173,181,.06);--k:#C49A6C;--k2:#E2C7A2;--onk:#0A1326;--alt:rgba(0,0,0,.28);--r:2px;--ease:cubic-bezier(.16,1,.3,1);--fd:'Barlow Condensed',Manrope,sans-serif;--fm:'DM Mono',ui-monospace,monospace;--fb:Manrope,system-ui,sans-serif;--fn:'Barlow Condensed',sans-serif;background-color:var(--bg);color:var(--fg);font-family:var(--fb);font-size:16px;line-height:1.6;overflow-x:clip;min-height:100%}
 .pp[data-theme=light]{--bg:#F2F4F7;--bg2:#E8ECF1;--panel:#FFFFFF;--fg:#0A1326;--mut:#4B5464;--sil:#2A3346;--line:rgba(10,19,38,.16);--grid:rgba(10,19,38,.05);--k:#8E6232;--k2:#A87A47;--onk:#FFFFFF;--alt:rgba(10,19,38,.045)}
+.pp[dir=rtl] *{letter-spacing:0!important}
+.pp[dir=rtl] .logo-txt{line-height:1.45}.pp[dir=rtl] .logo-txt small{font-size:.72em}
 .pp[dir=rtl]{--fd:Cairo,sans-serif;--fm:Cairo,sans-serif;--fb:Cairo,sans-serif;font-size:18.4px}
 .pp *{box-sizing:border-box}
 .wrap{max-inline-size:1280px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
@@ -197,6 +199,17 @@ h1.kicker{font-weight:400}
 .email-btn:hover{color:var(--fg)}
 .foot nav a{gap:10px}
 .foot nav .ci{inline-size:16px;block-size:16px;flex:none;color:var(--k)}
+/* Factory location */
+.addr{display:flex;gap:14px;align-items:flex-start;margin-block-start:8px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.addr .ci{inline-size:24px;block-size:24px;flex:none;color:var(--k);margin-block-start:2px}
+.addr small{font-family:var(--fm);font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.addr p{margin:2px 0 6px;font-size:1.02em}
+.map-link{display:inline-flex;align-items:center;gap:6px;min-block-size:44px;color:var(--k2);font-weight:700;text-decoration:none}
+.pp[data-theme=light] .map-link{color:var(--k)}
+.map-link svg{inline-size:16px;block-size:16px}
+.map{position:relative;margin:0;min-block-size:320px;border:1px solid var(--line);overflow:hidden;background:var(--panel)}
+.map iframe{position:absolute;inset:0;inline-size:100%;block-size:100%;border:0}
+@media (max-width:1000px){.map{min-block-size:0;aspect-ratio:4/3}}
 .email-note{margin:20px 0 0;color:var(--mut);font-size:.92em}
 .foot{padding-block:64px 40px}
 .foot-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
@@ -399,11 +412,15 @@ html:not(.js) .layer i{transform:none}
 <video id="factoryVideo" src="" autoplay muted loop playsinline preload="metadata"></video>
 <div class="factory-ph" id="factoryPh"></div>
 </div>
-<div class="wrap">
+<div class="wrap split">
+<div class="split-main">
 <p class="kicker rv"><span data-i18n="factKicker">03 · المصنع</span></p>
 <h2 class="h2 rv"><span data-i18n="factH1">إنتاج دقيق.</span><span class="dim"><span data-i18n="factH2">توريد منتظم.</span></span></h2>
 <p class="lead rv"><span data-i18n="factP">إنتاج مستمر ومخزون مُخطط له، حتى لا يتوقف خط إنتاجك بانتظار الكرتون.</span></p>
-<div class="scta rv"><p><span data-i18n="sectionCta">هل تحتاج إلى عرض سعر؟</span></p><a class="btn btn-wa" href="https://wa.me/201090770908" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg><span data-i18n="sectionCtaBtn">تواصل عبر واتساب</span></a></div>
+<div class="addr rv"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><div><small><span data-i18n="factAddrLabel">عنوان المصنع</span></small><p><span data-i18n="factAddr">شارع أباظة، المنطقة الصناعية بأنشاص، مركز بلبيس، محافظة الشرقية</span></p><a class="map-link" href="https://maps.app.goo.gl/9UjR1kuetYNotaQz9" target="_blank" rel="noopener"><span data-i18n="mapOpen">افتح في خرائط جوجل</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a></div></div>
+<div class="scta rv"><p><span data-i18n="factVisit">تنوي زيارتنا؟ يُفضّل التواصل معنا عبر واتساب أولاً لتحديد موعد الزيارة.</span></p><a class="btn btn-wa" href="https://wa.me/201090770908" data-wa-visit target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg><span data-i18n="factVisitBtn">حدّد موعد زيارة عبر واتساب</span></a></div>
+</div>
+<figure class="map rv"><iframe src="https://www.google.com/maps?q=30.312147,31.42796&amp;z=15&amp;output=embed" title="Pioneer Paper Industries factory location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></figure>
 </div>
 </section>
 
@@ -423,7 +440,7 @@ html:not(.js) .layer i{transform:none}
 </div>
 <div class="val rv">
 <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path class="dr" pathLength="1" d="M8 38l20 9 20-9"></path><path class="dr" pathLength="1" d="M8 30l20 9 20-9"></path><path class="dr" pathLength="1" d="M28 8v22M20 16l8-8 8 8"></path></svg>
-<span class="n">V/03</span><h3><span data-i18n="v3">مصمم للمستقبل</span></h3><p><span data-i18n="v3d">طاقة إنتاجية وجودة مستعدة للنمو مع مصنعك.</span></p>
+<span class="n">V/03</span><h3><span data-i18n="v3">مصمم للمستقبل</span></h3><p><span data-i18n="v3d">طاقة إنتاجية وجودة عالية تجعلنا شريكاً لك لتلبية كافة احتياجاتك.</span></p>
 </div>
 </div>
 <div class="scta rv"><p><span data-i18n="sectionCta">هل تحتاج إلى عرض سعر؟</span></p><a class="btn btn-wa" href="https://wa.me/201090770908" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg><span data-i18n="sectionCtaBtn">تواصل عبر واتساب</span></a></div>
@@ -539,13 +556,19 @@ html:not(.js) .layer i{transform:none}
     "factH1": "Precision production.",
     "factH2": "Reliable supply.",
     "factP": "Steady output and planned stock, so your line never waits on board.",
+    "factAddrLabel": "Factory address",
+    "factAddr": "Abaza Street, Inshas Industrial Zone, Belbeis, Al Sharqia, Egypt",
+    "mapOpen": "Open in Google Maps",
+    "factVisit": "Planning a visit? Please message us on WhatsApp first so we can arrange it.",
+    "factVisitBtn": "Book a visit on WhatsApp",
+    "waVisit": "Hello Pioneer, I'd like to schedule a visit to the factory.",
     "valKicker": "04 · What we stand on",
     "v1": "Global standards",
     "v1d": "Every sheet produced to global manufacturing standards.",
     "v2": "Sustainable solutions",
     "v2d": "Board and processes chosen with the long run in mind.",
     "v3": "Built for the future",
-    "v3d": "Capacity and quality ready to grow with your factory.",
+    "v3d": "High production capacity and quality that make us the partner for everything you need.",
     "ctaKicker": "05 · Contact",
     "ctaH": "Tell us the product. We'll match the board.",
     "ctaP": "WhatsApp is the fastest way to a price. Send your specs and we reply with availability.",
@@ -618,13 +641,19 @@ html:not(.js) .layer i{transform:none}
     "factH1": "إنتاج دقيق.",
     "factH2": "توريد منتظم.",
     "factP": "إنتاج مستمر ومخزون مُخطط له، حتى لا يتوقف خط إنتاجك بانتظار الكرتون.",
+    "factAddrLabel": "عنوان المصنع",
+    "factAddr": "شارع أباظة، المنطقة الصناعية بأنشاص، مركز بلبيس، محافظة الشرقية",
+    "mapOpen": "افتح في خرائط جوجل",
+    "factVisit": "تنوي زيارتنا؟ يُفضّل التواصل معنا عبر واتساب أولاً لتحديد موعد الزيارة.",
+    "factVisitBtn": "حدّد موعد زيارة عبر واتساب",
+    "waVisit": "مرحباً بايونير، أرغب في تحديد موعد لزيارة المصنع.",
     "valKicker": "04 · قيمنا",
     "v1": "معايير عالمية",
     "v1d": "كرتوننا يُصنع وفق معايير التصنيع العالمية.",
     "v2": "حلول مستدامة",
     "v2d": "خامات وعمليات نختارها برؤية بعيدة المدى.",
     "v3": "مصمم للمستقبل",
-    "v3d": "طاقة إنتاجية وجودة مستعدة للنمو مع مصنعك.",
+    "v3d": "طاقة إنتاجية وجودة عالية تجعلنا شريكاً لك لتلبية كافة احتياجاتك.",
     "ctaKicker": "05 · تواصل معنا",
     "ctaH": "أخبرنا بمنتجك، ونختار لك الكرتون المناسب.",
     "ctaP": "واتساب هو أسرع طريقة للحصول على السعر. أرسل المواصفات وسنرد عليك بمدى التوفر.",
@@ -655,6 +684,8 @@ html:not(.js) .layer i{transform:none}
     document.querySelectorAll('[data-only-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-only-lang') !== lang; });
     var href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t.waDefault);
     document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = href; });
+    var visitHref = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t.waVisit);
+    document.querySelectorAll('[data-wa-visit]').forEach(function (a) { a.href = visitHref; });
     var mail = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(t.emailSubject);
     document.querySelectorAll('[data-mail]').forEach(function (a) { a.href = mail; });
     document.body.classList.toggle('light', theme === 'light');
